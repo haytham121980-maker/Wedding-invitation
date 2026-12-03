@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><script>(function(){
+function slug(s){
+  try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
+  catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
+}
+function findHashTarget(hash){
+  if(!hash||hash==='#')return null;
+  var raw=hash.charAt(0)==='#'?hash.slice(1):hash;
+  var dec=raw;
+  try{dec=decodeURIComponent(raw);}catch(e){}
+  var el=document.getElementById(raw)||document.getElementById(dec);
+  if(el)return el;
+  try{
+    if(typeof CSS!=='undefined'&&CSS.escape){
+      el=document.querySelector('[name="'+CSS.escape(raw)+'"]')||
+         document.querySelector('[name="'+CSS.escape(dec)+'"]');
+    }else{
+      var named=document.getElementsByName(raw);
+      if(named&&named.length>0)return named[0];
+    }
+  }catch(e){}
+  if(el)return el;
+  var targetSlug=slug(dec);
+  if(targetSlug){
+    var headings=document.querySelectorAll('h1,h2,h3,h4,h5,h6');
+    for(var i=0;i<headings.length;i++){
+      if(slug(headings[i].textContent||'')===targetSlug)return headings[i];
+    }
+  }
+  return null;
+}
+function getInPageHash(a,href){
+  if(href.charAt(0)==='#')return href;
+  try{
+    var u=new URL(href,window.location.href);
+    if(u.hash&&u.origin===window.location.origin&&u.pathname===window.location.pathname){
+      return u.hash;
+    }
+  }catch(e){}
+  return null;
+}
+function findAnchor(target){
+  var el=target instanceof Element?target:(target&&target.parentElement?target.parentElement:null);
+  return el&&typeof el.closest==='function'?el.closest('a'):null;
+}
+function configureAnchor(a){
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  if(getInPageHash(a,href)!==null)return;
+  var t=a.getAttribute('target');
+  if(!t||t.toLowerCase()!=='_blank'){a.setAttribute('target','_blank');}
+  if(!a.getAttribute('rel')){a.setAttribute('rel','noopener noreferrer');}
+}
+function configureAllAnchors(){
+  var anchors=document.querySelectorAll('a[href]');
+  for(var i=0;i<anchors.length;i++){configureAnchor(anchors[i]);}
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',configureAllAnchors,{once:true});
+}else{
+  configureAllAnchors();
+}
+document.addEventListener('click',function(event){
+  var a=findAnchor(event.target);
+  if(a)configureAnchor(a);
+},{capture:true});
+document.addEventListener('click',function(event){
+  if(event.defaultPrevented)return;
+  var a=findAnchor(event.target);
+  if(!a)return;
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  var hash=getInPageHash(a,href);
+  if(hash===null)return;
+  event.preventDefault();
+  if(hash==='#'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  var targetEl=findHashTarget(hash);
+  if(targetEl){targetEl.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>دعوة حفل زفاف | علي &amp; شيماء</title>
+
+    <!-- خطوط عربية وإنجليزية كلاسيكية فاخرة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=Cairo:wght@400;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#fbf8f3',
+                            200: '#f7f2ea',
+                            300: '#ede4d5',
+                            400: '#dfd3c0',
+                        },
+                        gold: {
+                            200: '#f0dfa8',
+                            300: '#d8b665',
+                            400: '#c59b3c',
+                            500: '#a87f24',
+                            600: '#8a6416',
+                            700: '#6b4c0d',
+                        },
+                        espresso: {
+                            800: '#4a3d31',
+                            900: '#2c241b',
+                        }
+                    },
+                    fontFamily: {
+                        amiri: ['Amiri', 'serif'],
+                        cairo: ['Cairo', 'sans-serif'],
+                        cormorant: ['Cormorant Garamond', 'serif'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Amiri', serif;
+            background-color: #e8dfd1;
+            background-image: radial-gradient(circle at top, #fdfbf7 0%, #e5d7c1 100%);
+            color: #2c241b;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* =====================================================================
+           1. البوابة الملكية الذهبية ثلاثية الأبعاد (مكبرة لتملأ الشاشة بالكامل)
+           ===================================================================== */
+        .palace-stage {
+            perspective: 2200px;
+            background: radial-gradient(circle at center, #fffdf9 0%, #f7efe0 55%, #e4d2b4 100%);
+        }
+
+        .gate-blueprint {
+            position: relative;
+            width: 100vw;
+            max-width: 560px;
+            height: 100vh;
+            max-height: 100dvh;
+            transform-style: preserve-3d;
+        }
+
+        /* الأعمدة الخارجية والتاج العلوي ثابتة */
+        .gate-static-frame {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            transition: opacity 1.1s ease 0.45s, transform 1.4s ease;
+            pointer-events: none;
+        }
+
+        /* الضلفة اليمنى للبوابة */
+        .gate-leaf-right {
+            position: absolute;
+            top: 25.5%;
+            right: 11.2%;
+            width: 38.8%;
+            height: 70.5%;
+            transform-origin: right center;
+            transition: transform 1.7s cubic-bezier(0.24, 0.85, 0.25, 1), opacity 1.1s ease 0.55s;
+            transform-style: preserve-3d;
+            will-change: transform;
+            pointer-events: none;
+        }
+
+        /* الضلفة اليسرى للبوابة */
+        .gate-leaf-left {
+            position: absolute;
+            top: 25.5%;
+            left: 11.2%;
+            width: 38.8%;
+            height: 70.5%;
+            transform-origin: left center;
+            transition: transform 1.7s cubic-bezier(0.24, 0.85, 0.25, 1), opacity 1.1s ease 0.55s;
+            transform-style: preserve-3d;
+            will-change: transform;
+            pointer-events: none;
+        }
+
+        /* حالة فتح البوابة للداخل بحركة ثلاثية الأبعاد */
+        .gate-open .gate-leaf-right {
+            transform: rotateY(-110deg);
+            opacity: 0.1;
+        }
+
+        .gate-open .gate-leaf-left {
+            transform: rotateY(110deg);
+            opacity: 0.1;
+        }
+
+        .gate-open .gate-static-frame {
+            opacity: 0;
+            transform: scale(1.06);
+        }
+
+        /* زر الفتح الدائري المركزي في منتصف البوابة تماماً */
+        .center-gate-seal {
+            position: absolute;
+            top: 56%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 30;
+            transition: opacity 0.6s ease, transform 0.7s ease;
+        }
+
+        .gate-open .center-gate-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(1.35);
+            pointer-events: none;
+        }
+
+        @keyframes pulseSeal {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                box-shadow: 0 12px 35px rgba(138, 100, 22, 0.35), 0 0 0 0 rgba(197, 155, 60, 0.45);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.05);
+                box-shadow: 0 16px 42px rgba(138, 100, 22, 0.45), 0 0 0 14px rgba(197, 155, 60, 0);
+            }
+        }
+
+        .seal-pulse-anim {
+            animation: pulseSeal 2.3s infinite ease-in-out;
+        }
+
+        /* وميض النور الذهبي الدافئ عند فتح البوابة */
+        .light-burst {
+            background: radial-gradient(circle, rgba(255, 252, 238, 0.98) 0%, rgba(216, 182, 101, 0.55) 45%, rgba(255, 255, 255, 0) 75%);
+            opacity: 0;
+            transform: scale(0.35);
+            transition: opacity 0.95s ease, transform 1.35s ease-out;
+            pointer-events: none;
+        }
+
+        .gate-open .light-burst {
+            opacity: 1;
+            transform: scale(2.6);
+        }
+
+        /* =====================================================================
+           2. الإطار الذهبي المقوس والانتقالات السلسة للمشاهد
+           ===================================================================== */
+        .gold-arch-frame {
+            border: 1.5px solid #c59b3c;
+            border-radius: 195px 195px 20px 20px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(247, 242, 234, 0.98) 100%);
+            box-shadow: inset 0 0 28px rgba(197, 155, 60, 0.14);
+        }
+
+        .lower-details-collapse {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transition: grid-template-rows 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease 0.15s;
+        }
+
+        .lower-details-collapse.expanded {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+
+        .lower-details-inner {
+            overflow: hidden;
+        }
+
+        @keyframes goldShimmer {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
+        }
+
+        .gold-shimmer-text {
+            background: linear-gradient(90deg, #6b4c0d 0%, #c59b3c 25%, #f0dfa8 50%, #a87f24 75%, #6b4c0d 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: goldShimmer 5s linear infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.14); }
+        }
+
+        .heart-pulse {
+            animation: heartbeat 2.2s infinite ease-in-out;
+        }
+
+        @keyframes calendarHeartPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .cal-heart-svg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 38px;
+            height: 38px;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            animation: calendarHeartPulse 2.2s infinite ease-in-out;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(-10%) rotate(0deg) translateX(0);
+                opacity: 0;
+            }
+            15% { opacity: 0.85; }
+            85% { opacity: 0.85; }
+            100% {
+                transform: translateY(110vh) rotate(360deg) translateX(25px);
+                opacity: 0;
+            }
+        }
+
+        .petal-particle {
+            position: fixed;
+            top: -20px;
+            pointer-events: none;
+            z-index: 35;
+            animation: floatParticle linear infinite;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.-bottom-2{bottom:-0.5rem}.-left-2{left:-0.5rem}.-right-2{right:-0.5rem}.-top-2{top:-0.5rem}.bottom-2\.5{bottom:0.625rem}.bottom-3{bottom:0.75rem}.left-2\.5{left:0.625rem}.left-4{left:1rem}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-1\.5{margin-top:0.375rem;margin-bottom:0.375rem}.my-2\.5{margin-top:0.625rem;margin-bottom:0.625rem}.my-5{margin-top:1.25rem;margin-bottom:1.25rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mt-2\.5{margin-top:0.625rem}.mt-4{margin-top:1rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[16\/10\]{aspect-ratio:16/10}.h-1{height:0.25rem}.h-10{height:2.5rem}.h-16{height:4rem}.h-36{height:9rem}.h-8{height:2rem}.h-full{height:100%}.h-7{height:1.75rem}.min-h-\[480px\]{min-height:480px}.w-0{width:0px}.w-14{width:3.5rem}.w-16{width:4rem}.w-36{width:9rem}.w-8{width:2rem}.w-full{width:100%}.max-w-\[300px\]{max-width:300px}.max-w-\[440px\]{max-width:440px}.flex-1{flex:1 1 0%}.translate-y-4{--tw-translate-y:1rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-0{--tw-translate-y:0px;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-4{--tw-translate-y:-1rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-180{--tw-rotate:180deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-95{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-100{--tw-scale-x:1;--tw-scale-y:1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-7{grid-template-columns:repeat(7, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-x-0\.5{column-gap:0.125rem}.gap-y-0\.5{row-gap:0.125rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[14px\]{border-radius:14px}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-\[2\.5px\]{border-width:2.5px}.border-y{border-top-width:1px;border-bottom-width:1px}.border-b{border-bottom-width:1px}.border-dashed{border-style:dashed}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-gold-200\/70{border-color:rgb(240 223 168 / 0.7)}.border-gold-400{--tw-border-opacity:1;border-color:rgb(197 155 60 / var(--tw-border-opacity, 1))}.border-gold-400\/35{border-color:rgb(197 155 60 / 0.35)}.border-gold-400\/60{border-color:rgb(197 155 60 / 0.6)}.border-gold-500\/80{border-color:rgb(168 127 36 / 0.8)}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235 / var(--tw-border-opacity, 1))}.border-gray-300{--tw-border-opacity:1;border-color:rgb(209 213 219 / var(--tw-border-opacity, 1))}.bg-cream-100{--tw-bg-opacity:1;background-color:rgb(251 248 243 / var(--tw-bg-opacity, 1))}.bg-cream-200{--tw-bg-opacity:1;background-color:rgb(247 242 234 / var(--tw-bg-opacity, 1))}.bg-cream-50\/85{background-color:rgb(253 251 247 / 0.85)}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-700{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.bg-espresso-900{--tw-bg-opacity:1;background-color:rgb(44 36 27 / var(--tw-bg-opacity, 1))}.bg-espresso-900\/65{background-color:rgb(44 36 27 / 0.65)}.bg-espresso-900\/85{background-color:rgb(44 36 27 / 0.85)}.bg-gold-400\/25{background-color:rgb(197 155 60 / 0.25)}.bg-gold-500{--tw-bg-opacity:1;background-color:rgb(168 127 36 / var(--tw-bg-opacity, 1))}.bg-gold-600{--tw-bg-opacity:1;background-color:rgb(138 100 22 / var(--tw-bg-opacity, 1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-l{background-image:linear-gradient(to left, var(--tw-gradient-stops))}.from-\[\#fffdf7\]{--tw-gradient-from:#fffdf7 var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 253 247 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-gold-400{--tw-gradient-from:#c59b3c var(--tw-gradient-from-position);--tw-gradient-to:rgb(197 155 60 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#f7ebd2\]{--tw-gradient-to:rgb(247 235 210 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #f7ebd2 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#e6cf98\]{--tw-gradient-to:#e6cf98 var(--tw-gradient-to-position)}.to-gold-600{--tw-gradient-to:#8a6416 var(--tw-gradient-to-position)}.object-contain{object-fit:contain}.object-cover{object-fit:cover}.p-3{padding:0.75rem}.p-1{padding:0.25rem}.p-2\.5{padding:0.625rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-2{padding-bottom:0.5rem}.pb-3{padding-bottom:0.75rem}.pb-6{padding-bottom:1.5rem}.pt-2{padding-top:0.5rem}.pt-7{padding-top:1.75rem}.pb-0\.5{padding-bottom:0.125rem}.text-center{text-align:center}.text-right{text-align:right}.font-amiri{font-family:Amiri, serif}.font-cairo{font-family:Cairo, sans-serif}.font-cormorant{font-family:Cormorant Garamond, serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-semibold{font-weight:600}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.leading-\[2\.1\]{line-height:2.1}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-\[0\.28em\]{letter-spacing:0.28em}.tracking-wider{letter-spacing:0.05em}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-espresso-800{--tw-text-opacity:1;color:rgb(74 61 49 / var(--tw-text-opacity, 1))}.text-espresso-800\/75{color:rgb(74 61 49 / 0.75)}.text-espresso-800\/85{color:rgb(74 61 49 / 0.85)}.text-espresso-900{--tw-text-opacity:1;color:rgb(44 36 27 / var(--tw-text-opacity, 1))}.text-gold-500{--tw-text-opacity:1;color:rgb(168 127 36 / var(--tw-text-opacity, 1))}.text-gold-600{--tw-text-opacity:1;color:rgb(138 100 22 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-gold-400\/75{color:rgb(197 155 60 / 0.75)}.opacity-0{opacity:0}.opacity-90{opacity:0.9}.opacity-95{opacity:0.95}.opacity-100{opacity:1}.mix-blend-multiply{mix-blend-mode:multiply}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_10px_25px_rgba\(140\2c 106\2c 43\2c 0\.22\)\]{--tw-shadow:0 10px 25px rgba(140,106,43,0.22);--tw-shadow-colored:0 10px 25px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_20px_55px_rgba\(44\2c 36\2c 27\2c 0\.18\)\]{--tw-shadow:0 20px 55px rgba(44,36,27,0.18);--tw-shadow-colored:0 20px 55px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_8px_20px_rgba\(140\2c 106\2c 43\2c 0\.3\)\]{--tw-shadow:0 8px 20px rgba(140,106,43,0.3);--tw-shadow-colored:0 8px 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_8px_25px_rgba\(184\2c 146\2c 74\2c 0\.12\)\]{--tw-shadow:0 8px 25px rgba(184,146,74,0.12);--tw-shadow-colored:0 8px 25px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.drop-shadow-\[0_14px_26px_rgba\(120\2c 84\2c 16\2c 0\.28\)\]{--tw-drop-shadow:drop-shadow(0 14px 26px rgba(120,84,16,0.28));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_18px_32px_rgba\(120\2c 84\2c 16\2c 0\.28\)\]{--tw-drop-shadow:drop-shadow(0 18px 32px rgba(120,84,16,0.28));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-100{transition-duration:100ms}.duration-1000{transition-duration:1000ms}.duration-300{transition-duration:300ms}.duration-700{transition-duration:700ms}.ease-linear{transition-timing-function:linear}.ease-out{transition-timing-function:cubic-bezier(0, 0, 0.2, 1)}.file\:ml-3::file-selector-button{margin-left:0.75rem}.file\:rounded-lg::file-selector-button{border-radius:0.5rem}.file\:border-0::file-selector-button{border-width:0px}.file\:bg-cream-200::file-selector-button{--tw-bg-opacity:1;background-color:rgb(247 242 234 / var(--tw-bg-opacity, 1))}.file\:px-3::file-selector-button{padding-left:0.75rem;padding-right:0.75rem}.file\:py-2::file-selector-button{padding-top:0.5rem;padding-bottom:0.5rem}.file\:text-xs::file-selector-button{font-size:0.75rem;line-height:1rem}.file\:font-bold::file-selector-button{font-weight:700}.file\:text-gold-600::file-selector-button{--tw-text-opacity:1;color:rgb(138 100 22 / var(--tw-text-opacity, 1))}.hover\:bg-espresso-900\/85:hover{background-color:rgb(44 36 27 / 0.85)}.hover\:bg-gray-200:hover{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.hover\:brightness-105:hover{--tw-brightness:brightness(1.05);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.focus\:border-gold-400:focus{--tw-border-opacity:1;border-color:rgb(197 155 60 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-90:active{--tw-scale-x:.9;--tw-scale-y:.9;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:h-40{height:10rem}.sm\:w-40{width:10rem}.sm\:p-5{padding:1.25rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-\[1\.65rem\]{font-size:1.65rem}.sm\:text-\[2\.55rem\]{font-size:2.55rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}}</style></head>
+<body class="flex items-center justify-center p-3 sm:p-5 select-none">
+
+    <!-- حاوية جزيئات بتلات الورد واللمعان الذهبي -->
+    <div id="particlesContainer" class="fixed inset-0 pointer-events-none z-30 overflow-hidden"></div>
+
+    <!-- =====================================================================
+         1. شاشة الافتتاحية: البوابة الملكية الذهبية المكبرة والغنية بالحشو الملكي
+         ===================================================================== -->
+    <div id="palaceGateOverlay" class="palace-stage fixed inset-0 z-40 flex items-center justify-center overflow-hidden cursor-pointer transition-opacity duration-700" style="display: flex;">
+        <!-- وميض النور الذهبي الدافئ خلف البوابة -->
+        <div id="lightBurst" class="light-burst fixed inset-0 z-10"></div>
+
+        <!-- البوابة الملكية الذهبية الكاملة تملأ الشاشة بالكامل -->
+        <div id="gateBlueprint" class="gate-blueprint z-20 flex items-center justify-center">
+
+            <!-- أ) الإطار الخارجي الثابت: العمودان الذهبيان والتيجان والتاج العلوي المزخرف -->
+            <svg id="svgStaticFrame" class="gate-static-frame drop-shadow-[0_18px_32px_rgba(120,84,16,0.28)]" viewBox="0 0 400 560" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="royalGold" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#f8e8b0"></stop>
+                        <stop offset="30%" stop-color="#cca03e"></stop>
+                        <stop offset="65%" stop-color="#8c6214"></stop>
+                        <stop offset="100%" stop-color="#ebd07a"></stop>
+                    </linearGradient>
+                    <linearGradient id="pillarShade" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#8e6414"></stop>
+                        <stop offset="25%" stop-color="#f2dc94"></stop>
+                        <stop offset="52%" stop-color="#c49735"></stop>
+                        <stop offset="82%" stop-color="#7a530c"></stop>
+                        <stop offset="100%" stop-color="#dbb458"></stop>
+                    </linearGradient>
+                    <radialGradient id="crownJewel" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#ffffff"></stop>
+                        <stop offset="55%" stop-color="#f3df9b"></stop>
+                        <stop offset="100%" stop-color="#9c721c"></stop>
+                    </radialGradient>
+                </defs>
+
+                <!-- القوس العلوي الملكي المزدوج والتاج الوسطي الضخم -->
+                <path d="M46 144 C88 86, 152 64, 200 26 C248 64, 312 86, 354 144" stroke="url(#royalGold)" stroke-width="6.5" stroke-linecap="round"></path>
+                <path d="M48 153 C98 104, 152 88, 200 88 C248 88, 302 104, 352 153" stroke="url(#royalGold)" stroke-width="5" stroke-linecap="round"></path>
+                <path d="M52 160 C104 116, 154 102, 200 102 C246 102, 296 116, 348 160" stroke="#8c6214" stroke-width="2" stroke-dasharray="4 3"></path>
+
+                <!-- زخارف الأرابيسك الكثيفة والورود الذهبية داخل التاج العلوي -->
+                <g stroke="url(#royalGold)" stroke-width="2.6" stroke-linecap="round" fill="none">
+                    <!-- قمة التاج الملكي -->
+                    <path d="M200 6 L200 32 M190 16 C195 10, 205 10, 210 16 M186 24 L214 24"></path>
+                    <circle cx="200" cy="6" r="4.5" fill="url(#crownJewel)"></circle>
+                    <circle cx="200" cy="56" r="9" fill="rgba(212,175,55,0.22)" stroke="url(#royalGold)" stroke-width="2.4"></circle>
+                    <circle cx="200" cy="56" r="3.5" fill="url(#crownJewel)"></circle>
+
+                    <!-- لفائف وتفريعات يمين التاج -->
+                    <path d="M192 36 C174 44, 168 66, 184 78 C196 86, 204 72, 190 66"></path>
+                    <path d="M172 56 C150 54, 138 74, 154 88 C166 96, 176 82, 162 76"></path>
+                    <path d="M140 76 C118 76, 108 96, 126 110 C138 118, 146 104, 132 98"></path>
+                    <path d="M108 98 C86 100, 78 120, 96 132 C108 140, 114 126, 102 120"></path>
+                    <path d="M80 122 C66 126, 60 140, 74 148"></path>
+                    <circle cx="152" cy="70" r="3" fill="url(#crownJewel)"></circle>
+                    <circle cx="122" cy="92" r="3" fill="url(#crownJewel)"></circle>
+
+                    <!-- لفائف وتفريعات يسار التاج -->
+                    <path d="M208 36 C226 44, 232 66, 216 78 C204 86, 196 72, 210 66"></path>
+                    <path d="M228 56 C250 54, 262 74, 246 88 C234 96, 224 82, 238 76"></path>
+                    <path d="M260 76 C282 76, 292 96, 274 110 C262 118, 254 104, 268 98"></path>
+                    <path d="M292 98 C314 100, 322 120, 304 132 C292 140, 286 126, 298 120"></path>
+                    <path d="M320 122 C334 126, 340 140, 326 148"></path>
+                    <circle cx="248" cy="70" r="3" fill="url(#crownJewel)"></circle>
+                    <circle cx="278" cy="92" r="3" fill="url(#crownJewel)"></circle>
+                </g>
+
+                <!-- ===== العمود الأيسر الملكي الضخم ===== -->
+                <g>
+                    <path d="M26 32 L26 44 M21 38 L31 38" stroke="url(#royalGold)" stroke-width="2.4" stroke-linecap="round"></path>
+                    <ellipse cx="26" cy="50" rx="5.5" ry="4.5" fill="url(#pillarShade)"></ellipse>
+                    <path d="M16 64 C16 54, 36 54, 36 64 L33 74 L19 74 Z" fill="url(#pillarShade)"></path>
+                    <rect x="12" y="74" width="28" height="6" rx="1.5" fill="url(#royalGold)"></rect>
+                    <path d="M17 80 L35 80 L32 90 L20 90 Z" fill="url(#pillarShade)"></path>
+                    <!-- إفريز وتاج العمود -->
+                    <rect x="4" y="90" width="44" height="8" rx="2" fill="url(#royalGold)"></rect>
+                    <rect x="7" y="98" width="38" height="18" fill="url(#pillarShade)" stroke="#7a530c" stroke-width="0.9"></rect>
+                    <rect x="11" y="102" width="30" height="10" stroke="#f8e8b0" stroke-width="1"></rect>
+                    <rect x="5" y="116" width="42" height="6" rx="1" fill="url(#royalGold)"></rect>
+                    <path d="M8 122 L44 122 L40 142 L12 142 Z" fill="url(#pillarShade)"></path>
+                    <circle cx="10" cy="127" r="3.5" fill="#f8e8b0"></circle>
+                    <circle cx="42" cy="127" r="3.5" fill="#f8e8b0"></circle>
+                    <rect x="8" y="142" width="36" height="6" fill="url(#royalGold)"></rect>
+                    <!-- بدن العمود المخدد الطويل -->
+                    <rect x="10" y="148" width="32" height="314" fill="url(#pillarShade)"></rect>
+                    <line x1="15" y1="152" x2="15" y2="458" stroke="#7a530c" stroke-width="1.4"></line>
+                    <line x1="20" y1="152" x2="20" y2="458" stroke="#7a530c" stroke-width="1.4"></line>
+                    <line x1="26" y1="152" x2="26" y2="458" stroke="#7a530c" stroke-width="1.4"></line>
+                    <line x1="32" y1="152" x2="32" y2="458" stroke="#7a530c" stroke-width="1.4"></line>
+                    <line x1="37" y1="152" x2="37" y2="458" stroke="#7a530c" stroke-width="1.4"></line>
+                    <!-- قاعدة العمود السفلية -->
+                    <rect x="7" y="462" width="38" height="7" rx="1" fill="url(#royalGold)"></rect>
+                    <rect x="4" y="469" width="44" height="8" rx="1.5" fill="url(#pillarShade)"></rect>
+                    <rect x="6" y="477" width="40" height="58" fill="url(#pillarShade)" stroke="#7a530c" stroke-width="1"></rect>
+                    <rect x="12" y="485" width="28" height="42" stroke="#f8e8b0" stroke-width="1.2"></rect>
+                    <circle cx="26" cy="506" r="8" stroke="#f8e8b0" stroke-width="1.2"></circle>
+                    <circle cx="26" cy="506" r="3" fill="#f8e8b0"></circle>
+                    <rect x="2" y="535" width="48" height="18" rx="2" fill="url(#pillarShade)"></rect>
+                    <!-- مفصلات البوابة اليسرى -->
+                    <rect x="42" y="185" width="6" height="12" fill="#7a530c"></rect>
+                    <rect x="42" y="340" width="6" height="12" fill="#7a530c"></rect>
+                    <rect x="42" y="470" width="6" height="12" fill="#7a530c"></rect>
+                </g>
+
+                <!-- ===== العمود الأيمن الملكي الضخم ===== -->
+                <g>
+                    <path d="M374 32 L374 44 M369 38 L379 38" stroke="url(#royalGold)" stroke-width="2.4" stroke-linecap="round"></path>
+                    <ellipse cx="374" cy="50" rx="5.5" ry="4.5" fill="url(#pillarShade)"></ellipse>
+                    <path d="M364 64 C364 54, 384 54, 384 64 L381 74 L367 74 Z" fill="url(#pillarShade)"></path>
+                    <rect x="360" y="74" width="28" height="6" rx="1.5" fill="url(#royalGold)"></rect>
+                    <path d="M365 80 L383 80 L380 90 L368 90 Z" fill="url(#pillarShade)"></path>
+                    <rect x="352" y="90" width="44" height="8" rx="2" fill="url(#royalGold)"></rect>
+                    <rect x="355" y="98" width="38" height="18" fill="url(#pillarShade)" stroke="#7a530c" stroke-width="0.9"></rect>
+                    <rect x="359" y="102" width="30" height="10" stroke="#f8e8b0" stroke-width="1"></rect>
+                    <rect x="353" y="116" width="42" height="6" rx="1" fill="url(#royalGold)"></rect>
+                    <path d="M356 122 L392 122 L388 142 L360 142 Z" fill="url(#pillarShade)"></path>
+                    <circle cx="358" cy="127" r="3.5" fill="#f8e8b0"></circle>
+                    <circle cx="390" cy="127" r="3.5" fill="#f8e8b0"></circle>
+                    <rect x="356" y="142" width="36" height="6" fill="url(#royalGold)"></rect>
+                    <rect x="358" y="148" width="32" height="314" fill="url(#pillarShade)"></rect>
+                    <line x1="363" y1="152" x2="363" y2="458" stroke="#7a530c" stroke-width="1.4"></line>
+                    <line x1="368" y1="152" x2="368" y2="458" stroke="#7a530c" stroke-width="1.4"></line>
+                    <line x1="374" y1="152" x2="374" y2="458" stroke="#7a530c" stroke-width="1.4"></line>
+                    <line x1="380" y1="152" x2="380" y2="458" stroke="#7a530c" stroke-width="1.4"></line>
+                    <line x1="385" y1="152" x2="385" y2="458" stroke="#7a530c" stroke-width="1.4"></line>
+                    <rect x="355" y="462" width="38" height="7" rx="1" fill="url(#royalGold)"></rect>
+                    <rect x="352" y="469" width="44" height="8" rx="1.5" fill="url(#pillarShade)"></rect>
+                    <rect x="354" y="477" width="40" height="58" fill="url(#pillarShade)" stroke="#7a530c" stroke-width="1"></rect>
+                    <rect x="360" y="485" width="28" height="42" stroke="#f8e8b0" stroke-width="1.2"></rect>
+                    <circle cx="374" cy="506" r="8" stroke="#f8e8b0" stroke-width="1.2"></circle>
+                    <circle cx="374" cy="506" r="3" fill="#f8e8b0"></circle>
+                    <rect x="350" y="535" width="48" height="18" rx="2" fill="url(#pillarShade)"></rect>
+                    <!-- مفصلات البوابة اليمنى -->
+                    <rect x="352" y="185" width="6" height="12" fill="#7a530c"></rect>
+                    <rect x="352" y="340" width="6" height="12" fill="#7a530c"></rect>
+                    <rect x="352" y="470" width="6" height="12" fill="#7a530c"></rect>
+                </g>
+            </svg>
+
+            <!-- ب) الضلفة اليسرى المتحركة بحشو ملكي غني وكثيف (Left Royal Door Leaf) -->
+            <svg id="svgLeftDoor" class="gate-leaf-left drop-shadow-[0_14px_26px_rgba(120,84,16,0.28)]" viewBox="0 0 155 395" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="doorGoldL" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#f8e8b0"></stop>
+                        <stop offset="40%" stop-color="#c59735"></stop>
+                        <stop offset="75%" stop-color="#8c6214"></stop>
+                        <stop offset="100%" stop-color="#e5c56b"></stop>
+                    </linearGradient>
+                    <linearGradient id="panelFillL" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="rgba(255,250,238,0.88)"></stop>
+                        <stop offset="50%" stop-color="rgba(247,236,212,0.82)"></stop>
+                        <stop offset="100%" stop-color="rgba(235,217,180,0.88)"></stop>
+                    </linearGradient>
+                </defs>
+
+                <!-- الإطار الخارجي الملكي المقوس للضلفة اليسرى -->
+                <path d="M2 391 L2 44 C48 16, 105 6, 152 3 L152 391 Z" stroke="url(#doorGoldL)" stroke-width="5.5" fill="url(#panelFillL)"></path>
+                <path d="M12 381 L12 52 C54 26, 104 16, 143 13 L143 381 Z" stroke="url(#doorGoldL)" stroke-width="2.5"></path>
+                <path d="M18 375 L18 58 C57 33, 102 23, 137 20 L137 375 Z" stroke="#8c6214" stroke-width="1" stroke-dasharray="3 2"></path>
+
+                <!-- القضبان الذهبية المزدوجة في الحشو -->
+                <line x1="36" y1="44" x2="36" y2="275" stroke="url(#doorGoldL)" stroke-width="2.4"></line>
+                <line x1="58" y1="33" x2="58" y2="275" stroke="url(#doorGoldL)" stroke-width="2.4"></line>
+                <line x1="80" y1="26" x2="80" y2="275" stroke="url(#doorGoldL)" stroke-width="2.4"></line>
+                <line x1="102" y1="22" x2="102" y2="275" stroke="url(#doorGoldL)" stroke-width="2.4"></line>
+                <line x1="122" y1="19" x2="122" y2="275" stroke="url(#doorGoldL)" stroke-width="2.4"></line>
+
+                <!-- عوارض أفقية ملكية مزخرفة -->
+                <rect x="2" y="102" width="150" height="8" fill="url(#doorGoldL)"></rect>
+                <rect x="2" y="275" width="150" height="10" fill="url(#doorGoldL)"></rect>
+                <rect x="2" y="376" width="150" height="12" fill="url(#doorGoldL)"></rect>
+
+                <!-- حشو القسم العلوي المقوس (أرابيسك وأقواس متداخلة) -->
+                <g stroke="url(#doorGoldL)" stroke-width="2.1" stroke-linecap="round" fill="none">
+                    <path d="M22 96 C22 66, 52 54, 58 84 C62 96, 44 98, 44 84"></path>
+                    <path d="M62 96 C62 56, 94 42, 100 78 C104 94, 84 96, 84 80"></path>
+                    <path d="M104 96 C104 48, 132 36, 136 74 C138 92, 120 94, 120 78"></path>
+                    <circle cx="42" cy="72" r="3" fill="#8c6214"></circle>
+                    <circle cx="82" cy="64" r="3.5" fill="#8c6214"></circle>
+                    <circle cx="120" cy="58" r="3" fill="#8c6214"></circle>
+                </g>
+
+                <!-- حشو القسم الأوسط الكبير (ميدالية ملكية بارزة + أرابيسك كثيف) -->
+                <g stroke="url(#doorGoldL)" stroke-width="2.1" stroke-linecap="round" fill="none">
+                    <!-- إطار معيني ومفصص حول الميدالية -->
+                    <path d="M78 122 L126 190 L78 258 L30 190 Z" stroke-width="2.6" fill="rgba(255,252,244,0.65)"></path>
+                    <path d="M78 134 L116 190 L78 246 L40 190 Z" stroke="#8c6214" stroke-width="1.3"></path>
+                    <!-- ميدالية دائرية ملكية بارزة في قلب الضلفة -->
+                    <circle cx="78" cy="190" r="28" stroke="url(#doorGoldL)" stroke-width="3" fill="rgba(248,232,176,0.45)"></circle>
+                    <circle cx="78" cy="190" r="20" stroke="#8c6214" stroke-width="1.4" stroke-dasharray="3 2"></circle>
+                    <path d="M78 172 C84 182, 96 184, 96 190 C96 196, 84 198, 78 208 C72 198, 60 196, 60 190 C60 184, 72 182, 78 172 Z" fill="url(#doorGoldL)"></path>
+                    <!-- تفريعات أكانتوس وورود في أركان الوسط -->
+                    <path d="M22 120 C42 122, 48 140, 34 150 C24 156, 20 142, 30 138"></path>
+                    <path d="M134 120 C114 122, 108 140, 122 150 C132 156, 136 142, 126 138"></path>
+                    <path d="M22 262 C42 260, 48 242, 34 232 C24 226, 20 240, 30 244"></path>
+                    <path d="M134 262 C114 260, 108 242, 122 232 C132 226, 136 240, 126 244"></path>
+                    <!-- العمود المزخرف المحاذي لمنتصف البوابة -->
+                    <path d="M134 114 C124 132, 142 150, 132 168 C122 186, 142 204, 132 222 C122 240, 142 256, 132 270"></path>
+                </g>
+
+                <!-- حشو اللوحة السفلية الملكية البارزة (Kickplate Relief) -->
+                <g stroke="url(#doorGoldL)" stroke-width="2.2" fill="none">
+                    <rect x="20" y="294" width="116" height="74" rx="6" fill="rgba(243,223,155,0.28)" stroke-width="2.5"></rect>
+                    <rect x="27" y="301" width="102" height="60" rx="4" stroke="#8c6214" stroke-width="1.2"></rect>
+                    <!-- زخرفة شمسية/نباتية بارزة داخل اللوحة السفلية -->
+                    <ellipse cx="78" cy="331" rx="34" ry="20" stroke="url(#doorGoldL)" stroke-width="2.4"></ellipse>
+                    <circle cx="78" cy="331" r="10" fill="url(#doorGoldL)"></circle>
+                    <path d="M44 331 C56 320, 64 320, 68 331 C64 342, 56 342, 44 331 Z" fill="url(#doorGoldL)"></path>
+                    <path d="M112 331 C100 320, 92 320, 88 331 C92 342, 100 342, 112 331 Z" fill="url(#doorGoldL)"></path>
+                    <!-- مسامير/حليات ذهبية بارزة في الزوايا -->
+                    <circle cx="34" cy="308" r="2.8" fill="#8c6214"></circle>
+                    <circle cx="122" cy="308" r="2.8" fill="#8c6214"></circle>
+                    <circle cx="34" cy="354" r="2.8" fill="#8c6214"></circle>
+                    <circle cx="122" cy="354" r="2.8" fill="#8c6214"></circle>
+                </g>
+            </svg>
+
+            <!-- ج) الضلفة اليمنى المتحركة بحشو ملكي غني وكثيف (Right Royal Door Leaf) -->
+            <svg id="svgRightDoor" class="gate-leaf-right drop-shadow-[0_14px_26px_rgba(120,84,16,0.28)]" viewBox="0 0 155 395" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="doorGoldR" x1="1" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#f8e8b0"></stop>
+                        <stop offset="40%" stop-color="#c59735"></stop>
+                        <stop offset="75%" stop-color="#8c6214"></stop>
+                        <stop offset="100%" stop-color="#e5c56b"></stop>
+                    </linearGradient>
+                    <linearGradient id="panelFillR" x1="1" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="rgba(255,250,238,0.88)"></stop>
+                        <stop offset="50%" stop-color="rgba(247,236,212,0.82)"></stop>
+                        <stop offset="100%" stop-color="rgba(235,217,180,0.88)"></stop>
+                    </linearGradient>
+                </defs>
+
+                <!-- الإطار الخارجي الملكي المقوس للضلفة اليمنى -->
+                <path d="M153 391 L153 44 C107 16, 50 6, 3 3 L3 391 Z" stroke="url(#doorGoldR)" stroke-width="5.5" fill="url(#panelFillR)"></path>
+                <path d="M143 381 L143 52 C101 26, 51 16, 12 13 L12 381 Z" stroke="url(#doorGoldR)" stroke-width="2.5"></path>
+                <path d="M137 375 L137 58 C98 33, 53 23, 18 20 L18 375 Z" stroke="#8c6214" stroke-width="1" stroke-dasharray="3 2"></path>
+
+                <!-- القضبان الذهبية المزدوجة في الحشو -->
+                <line x1="119" y1="44" x2="119" y2="275" stroke="url(#doorGoldR)" stroke-width="2.4"></line>
+                <line x1="97" y1="33" x2="97" y2="275" stroke="url(#doorGoldR)" stroke-width="2.4"></line>
+                <line x1="75" y1="26" x2="75" y2="275" stroke="url(#doorGoldR)" stroke-width="2.4"></line>
+                <line x1="53" y1="22" x2="53" y2="275" stroke="url(#doorGoldR)" stroke-width="2.4"></line>
+                <line x1="33" y1="19" x2="33" y2="275" stroke="url(#doorGoldR)" stroke-width="2.4"></line>
+
+                <!-- عوارض أفقية ملكية مزخرفة -->
+                <rect x="3" y="102" width="150" height="8" fill="url(#doorGoldR)"></rect>
+                <rect x="3" y="275" width="150" height="10" fill="url(#doorGoldR)"></rect>
+                <rect x="3" y="376" width="150" height="12" fill="url(#doorGoldR)"></rect>
+
+                <!-- حشو القسم العلوي المقوس -->
+                <g stroke="url(#doorGoldR)" stroke-width="2.1" stroke-linecap="round" fill="none">
+                    <path d="M133 96 C133 66, 103 54, 97 84 C93 96, 111 98, 111 84"></path>
+                    <path d="M93 96 C93 56, 61 42, 55 78 C51 94, 71 96, 71 80"></path>
+                    <path d="M51 96 C51 48, 23 36, 19 74 C17 92, 35 94, 35 78"></path>
+                    <circle cx="113" cy="72" r="3" fill="#8c6214"></circle>
+                    <circle cx="73" cy="64" r="3.5" fill="#8c6214"></circle>
+                    <circle cx="35" cy="58" r="3" fill="#8c6214"></circle>
+                </g>
+
+                <!-- حشو القسم الأوسط الكبير (ميدالية ملكية بارزة + أرابيسك كثيف) -->
+                <g stroke="url(#doorGoldR)" stroke-width="2.1" stroke-linecap="round" fill="none">
+                    <path d="M77 122 L125 190 L77 258 L29 190 Z" stroke-width="2.6" fill="rgba(255,252,244,0.65)"></path>
+                    <path d="M77 134 L115 190 L77 246 L39 190 Z" stroke="#8c6214" stroke-width="1.3"></path>
+                    <circle cx="77" cy="190" r="28" stroke="url(#doorGoldR)" stroke-width="3" fill="rgba(248,232,176,0.45)"></circle>
+                    <circle cx="77" cy="190" r="20" stroke="#8c6214" stroke-width="1.4" stroke-dasharray="3 2"></circle>
+                    <path d="M77 172 C83 182, 95 184, 95 190 C95 196, 83 198, 77 208 C71 198, 59 196, 59 190 C59 184, 71 182, 77 172 Z" fill="url(#doorGoldR)"></path>
+                    <path d="M133 120 C113 122, 107 140, 121 150 C131 156, 135 142, 125 138"></path>
+                    <path d="M21 120 C41 122, 47 140, 33 150 C23 156, 19 142, 29 138"></path>
+                    <path d="M133 262 C113 260, 107 242, 121 232 C131 226, 135 240, 125 244"></path>
+                    <path d="M21 262 C41 260, 47 242, 33 232 C23 226, 19 240, 29 244"></path>
+                    <path d="M21 114 C31 132, 13 150, 23 168 C33 186, 13 204, 23 222 C33 240, 13 256, 23 270"></path>
+                </g>
+
+                <!-- حشو اللوحة السفلية الملكية البارزة -->
+                <g stroke="url(#doorGoldR)" stroke-width="2.2" fill="none">
+                    <rect x="19" y="294" width="116" height="74" rx="6" fill="rgba(243,223,155,0.28)" stroke-width="2.5"></rect>
+                    <rect x="26" y="301" width="102" height="60" rx="4" stroke="#8c6214" stroke-width="1.2"></rect>
+                    <ellipse cx="77" cy="331" rx="34" ry="20" stroke="url(#doorGoldR)" stroke-width="2.4"></ellipse>
+                    <circle cx="77" cy="331" r="10" fill="url(#doorGoldR)"></circle>
+                    <path d="M43 331 C55 320, 63 320, 67 331 C63 342, 55 342, 43 331 Z" fill="url(#doorGoldR)"></path>
+                    <path d="M111 331 C99 320, 91 320, 87 331 C91 342, 99 342, 111 331 Z" fill="url(#doorGoldR)"></path>
+                    <circle cx="33" cy="308" r="2.8" fill="#8c6214"></circle>
+                    <circle cx="121" cy="308" r="2.8" fill="#8c6214"></circle>
+                    <circle cx="33" cy="354" r="2.8" fill="#8c6214"></circle>
+                    <circle cx="121" cy="354" r="2.8" fill="#8c6214"></circle>
+                </g>
+            </svg>
+
+            <!-- طبقة صورة مخصصة اختيارية -->
+            <img id="customGateOverlayImg" src="" alt="بوابة مخصصة" class="absolute inset-0 w-full h-full object-contain mix-blend-multiply pointer-events-none hidden">
+
+            <!-- ===============================================================
+                 الختم الذهبي المركزي في منتصف البوابة تماماً
+                 =============================================================== -->
+            <button type="button" id="centerSealTrigger" class="center-gate-seal seal-pulse-anim w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-gradient-to-br from-[#fffdf7] via-[#f7ebd2] to-[#e6cf98] border-[2.5px] border-gold-400 flex flex-col items-center justify-center text-center p-3 cursor-pointer focus:outline-none">
+                <div class="w-full h-full rounded-full border border-dashed border-gold-500/80 flex flex-col items-center justify-center px-2">
+                    <i class="fas fa-crown text-gold-500 text-xl mb-1"></i>
+                    <span id="gateMonogram" class="font-amiri text-lg font-bold text-gold-600 leading-none mb-1">علي &amp; شيماء</span>
+                    <span class="font-cairo text-xs font-bold text-espresso-900 leading-tight">
+                        اضغط لفتح البوابة
+                    </span>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. بطاقة الدعوة الكريمي الملكية (المشاهد المتتابعة بانسيابية تامة)
+         ===================================================================== -->
+    <main id="mainInvitationCard" class="relative w-full max-w-[440px] bg-cream-100 rounded-3xl shadow-[0_20px_55px_rgba(44,36,27,0.18)] p-4 sm:p-5 pb-6 overflow-hidden transition-all duration-1000 opacity-0 scale-95">
+
+        <!-- أشرطة التقدم العلوية للمشاهد الثلاثة -->
+        <div class="relative z-30 flex items-center gap-1.5 mb-3 px-2" dir="rtl">
+            <div class="h-1 flex-1 bg-gold-400/25 rounded-full overflow-hidden">
+                <div id="progBar0" class="h-full bg-gold-500 w-0 transition-all duration-100 ease-linear" style="width: 0%;"></div>
+            </div>
+            <div class="h-1 flex-1 bg-gold-400/25 rounded-full overflow-hidden">
+                <div id="progBar1" class="h-full bg-gold-500 w-0 transition-all duration-100 ease-linear" style="width: 0%;"></div>
+            </div>
+            <div class="h-1 flex-1 bg-gold-400/25 rounded-full overflow-hidden">
+                <div id="progBar2" class="h-full bg-gold-500 w-0 transition-all duration-300 ease-out" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <!-- زخرفة ورود ذهبية وبيضاء (الزاوية العلوية اليسرى) -->
+        <svg class="absolute -top-2 -left-2 w-36 h-36 pointer-events-none z-10 opacity-95" viewBox="0 0 200 200" fill="none">
+            <circle cx="48" cy="48" r="28" fill="#ffffff" stroke="#d9c398" stroke-width="2"></circle>
+            <circle cx="48" cy="48" r="18" fill="#f7efe2" stroke="#b8924a" stroke-width="1.5"></circle>
+            <circle cx="48" cy="48" r="8" fill="#e5cfa4"></circle>
+            <circle cx="94" cy="30" r="18" fill="#ffffff" stroke="#d9c398" stroke-width="1.5"></circle>
+            <circle cx="94" cy="30" r="9" fill="#f3e7d3"></circle>
+            <circle cx="30" cy="96" r="20" fill="#ffffff" stroke="#d9c398" stroke-width="1.5"></circle>
+            <circle cx="30" cy="96" r="10" fill="#f3e7d3"></circle>
+            <path d="M68 65 C95 75, 115 60, 130 40" stroke="#8a9a7b" stroke-width="2.5" stroke-linecap="round"></path>
+            <path d="M60 72 C75 100, 62 125, 42 140" stroke="#8a9a7b" stroke-width="2.5" stroke-linecap="round"></path>
+            <ellipse cx="110" cy="52" rx="10" ry="5" transform="rotate(-30 110 52)" fill="#9aab89"></ellipse>
+            <ellipse cx="58" cy="115" rx="10" ry="5" transform="rotate(65 58 115)" fill="#9aab89"></ellipse>
+        </svg>
+
+        <!-- زخرفة ورود ذهبية وبيضاء (الزاوية السفلية اليمنى) -->
+        <svg class="absolute -bottom-2 -right-2 w-36 h-36 pointer-events-none z-10 opacity-95 rotate-180" viewBox="0 0 200 200" fill="none">
+            <circle cx="48" cy="48" r="28" fill="#ffffff" stroke="#d9c398" stroke-width="2"></circle>
+            <circle cx="48" cy="48" r="18" fill="#f7efe2" stroke="#b8924a" stroke-width="1.5"></circle>
+            <circle cx="48" cy="48" r="8" fill="#e5cfa4"></circle>
+            <circle cx="94" cy="30" r="18" fill="#ffffff" stroke="#d9c398" stroke-width="1.5"></circle>
+            <circle cx="94" cy="30" r="9" fill="#f3e7d3"></circle>
+            <circle cx="30" cy="96" r="20" fill="#ffffff" stroke="#d9c398" stroke-width="1.5"></circle>
+            <path d="M68 65 C95 75, 115 60, 130 40" stroke="#8a9a7b" stroke-width="2.5" stroke-linecap="round"></path>
+            <ellipse cx="110" cy="52" rx="10" ry="5" transform="rotate(-30 110 52)" fill="#9aab89"></ellipse>
+        </svg>
+
+        <!-- الإطار الذهبي المقوس الداخلي -->
+        <div class="gold-arch-frame relative z-20 px-4 pt-7 pb-6 min-h-[480px] flex flex-col justify-center">
+
+            <!-- ===============================================================
+                 المشهد الأول (5 ثوانٍ): الآية القرآنية الكريمة
+                 =============================================================== -->
+            <div id="scene1Quran" class="transition-all duration-700 ease-out flex-col items-center justify-center text-center py-8 px-2 opacity-100 translate-y-0 flex">
+                <div class="w-16 h-16 rounded-full bg-cream-200 border border-gold-400 flex items-center justify-center mb-5 shadow-sm">
+                    <i class="fas fa-mosque text-gold-600 text-2xl"></i>
+                </div>
+
+                <p class="text-sm font-bold text-gold-600 tracking-wider mb-4">
+                    بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+                </p>
+
+                <div class="relative p-5 rounded-2xl border border-gold-400/60 bg-cream-50/85 shadow-[0_8px_25px_rgba(184,146,74,0.12)]">
+                    <p class="text-2xl sm:text-[1.65rem] font-bold text-espresso-900 leading-[2.1]">
+                        ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾
+                    </p>
+                </div>
+
+                <span class="text-xs text-espresso-800/75 mt-4 font-semibold">
+                    صدق الله العظيم — سورة الروم
+                </span>
+            </div>
+
+            <!-- ===============================================================
+                 المشهد الثاني (5 ثوانٍ) والمشهد الثالث (يستقر دون قطع الفيديو)
+                 =============================================================== -->
+            <div id="unifiedWeddingCard" class="transition-all duration-1000 ease-out flex-col hidden opacity-0 translate-y-4">
+
+                <!-- 1. إطار الفيديو المستطيل العلوي (يعمل تلقائياً بصوته الأصلي النقي) -->
+                <div class="relative w-full aspect-[16/10] rounded-[14px] overflow-hidden border-2 border-gold-400 shadow-[0_10px_25px_rgba(140,106,43,0.22)] bg-espresso-900 mb-4">
+                    <video id="weddingVideo" src="video.mp4" loop="" playsinline="" poster="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=800&amp;q=80" class="w-full h-full object-cover block"></video>
+
+                    <!-- زر صغير لكتم/تشغيل صوت الفيديو الأصلي -->
+                    <button type="button" id="muteToggleBtn" aria-label="تبديل صوت الفيديو" class="absolute bottom-2.5 left-2.5 w-8 h-8 rounded-full bg-espresso-900/65 backdrop-blur-sm border border-gold-200/70 text-white text-xs flex items-center justify-center shadow hover:bg-espresso-900/85 active:scale-90 transition-all z-10">🔇</button>
+                </div>
+
+                <!-- 2. دعوة والدي العريس والعروسة -->
+                <p class="text-center text-sm sm:text-base text-espresso-800 leading-relaxed mb-2 px-1">
+                    يتشرف السيد / <span id="groomFatherDisplay" class="font-bold text-gold-600">محمد محمود</span>
+                    والسيد / <span id="brideFatherDisplay" class="font-bold text-gold-600">أحمد إبراهيم</span><br>
+                    بدعوة سيادتكم لحضور حفل زفاف نجليهما
+                </p>
+
+                <!-- 3. أسماء العروسين + القلب السري في المنتصف -->
+                <div class="flex items-center justify-center gap-3.5 my-1.5 text-4xl sm:text-[2.55rem] font-bold leading-tight">
+                    <span id="groomDisplay" class="gold-shimmer-text">علي</span>
+
+                    <!-- القلب الذهبي (يفتح لوحة التحكم السرية عند الضغط 5 مرات سريعة) -->
+                    <button type="button" id="secretHeart" aria-label="قلب الزفاف" class="heart-pulse inline-flex items-center justify-center p-1 focus:outline-none active:scale-90 transition-transform">
+                        <svg width="36" height="34" viewBox="0 0 36 34" fill="none">
+                            <path d="M18 30.5C18 30.5 3 20.8 3 10.5C3 5.8 6.8 2 11.5 2C14.3 2 16.8 3.4 18 5.6C19.2 3.4 21.7 2 24.5 2C29.2 2 33 5.8 33 10.5C33 20.8 18 30.5 18 30.5Z" stroke="#b8924a" stroke-width="2" fill="rgba(184, 146, 74, 0.12)"></path>
+                        </svg>
+                    </button>
+
+                    <span id="brideDisplay" class="gold-shimmer-text">شيماء</span>
+                </div>
+
+                <!-- 4. الجزء السفلي (يتمدد بسلاسة في المشهد الثالث دون إيقاف الفيديو) -->
+                <div id="lowerDetailsContainer" class="lower-details-collapse">
+                    <div class="lower-details-inner">
+                        <!-- التقويم الشهري الذكي -->
+                        <section class="my-2.5 py-2.5 px-2 border-y border-gold-400/35 text-center">
+                            <h2 id="calMonthTitle" class="font-cormorant text-lg font-bold tracking-[0.28em] text-gold-600 uppercase mb-2">OCTOBER</h2>
+                            <div id="calendarGrid" dir="ltr" class="grid grid-cols-7 gap-y-0.5 gap-x-0.5 max-w-[300px] mx-auto font-cormorant"><div class="text-xs font-bold text-gold-600 pb-0.5">S</div><div class="text-xs font-bold text-gold-600 pb-0.5">M</div><div class="text-xs font-bold text-gold-600 pb-0.5">T</div><div class="text-xs font-bold text-gold-600 pb-0.5">W</div><div class="text-xs font-bold text-gold-600 pb-0.5">T</div><div class="text-xs font-bold text-gold-600 pb-0.5">F</div><div class="text-xs font-bold text-gold-600 pb-0.5">S</div><div class="h-7"></div><div class="h-7"></div><div class="h-7"></div><div class="h-7"></div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">1</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">2</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">3</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-bold text-gold-600"><span class="relative z-10">4</span><svg class="cal-heart-svg" viewBox="0 0 40 40" fill="none"><path d="M20 34C20 34 5 23.5 5 12.5C5 7.5 8.8 4 13.5 4C16.3 4 18.8 5.4 20 7.6C21.2 5.4 23.7 4 26.5 4C31.2 4 35 7.5 35 12.5C35 23.5 20 34 20 34Z" stroke="#b8924a" stroke-width="1.8" stroke-linecap="round"></path></svg></div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">5</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">6</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">7</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">8</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">9</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">10</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">11</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">12</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">13</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">14</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">15</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">16</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">17</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">18</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">19</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">20</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">21</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">22</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">23</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">24</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">25</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">26</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">27</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">28</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">29</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">30</div><div class="relative h-7 flex items-center justify-center text-sm sm:text-base font-medium text-espresso-900">31</div></div>
+                        </section>
+
+                        <!-- تفاصيل القاعة والعنوان والساعة وزر الخريطة فقط -->
+                        <section class="text-center mt-2.5 space-y-1">
+                            <h3 id="venueDisplay" class="text-xl sm:text-2xl font-bold text-espresso-900">بدار المدفعية - القاعة الذهبية</h3>
+                            <p id="addressDisplay" class="text-base text-espresso-800/85">القاهرة - مصر الجديدة</p>
+                            <p id="timeDisplay" class="text-lg font-bold text-gold-600">مساءً 8:00</p>
+                            <p class="text-base text-espresso-900 pb-2">
+                                بحضوركم تكتمل فرحتنا
+                            </p>
+
+                            <a id="mapLink" href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-gradient-to-l from-gold-400 to-gold-600 text-white font-cairo text-sm font-semibold px-6 py-2.5 rounded-full shadow-[0_8px_20px_rgba(140,106,43,0.3)] hover:brightness-105 active:scale-95 transition-all">
+                                <i class="fas fa-location-dot"></i>
+                                <span>موقع القاعة على الخريطة</span>
+                            </a>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- رسم الدبلتين الذهبيتين في الزاوية السفلية اليسرى -->
+        <svg class="absolute bottom-3 left-4 w-14 h-10 pointer-events-none z-20 opacity-90" viewBox="0 0 80 50" fill="none">
+            <circle cx="28" cy="27" r="16" stroke="#b8924a" stroke-width="3.5"></circle>
+            <circle cx="28" cy="27" r="13" stroke="#e5cfa4" stroke-width="1"></circle>
+            <circle cx="48" cy="25" r="16" stroke="#8c6a2b" stroke-width="3.5"></circle>
+            <circle cx="48" cy="25" r="13" stroke="#e5cfa4" stroke-width="1"></circle>
+            <polygon points="48,5 52,9 48,12 44,9" fill="#ffffff" stroke="#b8924a" stroke-width="1"></polygon>
+        </svg>
+    </main>
+
+    <!-- =====================================================================
+         3. لوحة التحكم السرية المخفية عن المعازيم تماماً
+         (تفتح بـ 5 ضغطات سريعة على القلب أو إضافة ?admin=1 للرابط)
+         ===================================================================== -->
+    <div id="adminModal" class="fixed inset-0 z-50 bg-espresso-900/85 backdrop-blur-md p-4 overflow-y-auto font-cairo items-start justify-center hidden">
+        <div id="adminModalCard" class="w-full max-w-[440px] bg-white rounded-2xl p-5 my-5 shadow-2xl space-y-3 text-right">
+            <div class="flex items-center justify-between border-b border-gray-200 pb-3">
+                <h3 class="text-base font-bold text-gold-600 flex items-center gap-2">
+                    <i class="fas fa-sliders"></i>
+                    <span>إعدادات الدعوة الملكية السرية</span>
+                </h3>
+                <button type="button" id="closeAdmin" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 flex items-center justify-center">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">اسم العريس</label>
+                    <input type="text" id="inGroom" value="علي" class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-gold-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">اسم العروسة</label>
+                    <input type="text" id="inBride" value="شيماء" class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-gold-400">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">اسم والد العريس</label>
+                    <input type="text" id="inGroomFather" value="محمد محمود" class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-gold-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">اسم والد العروسة</label>
+                    <input type="text" id="inBrideFather" value="أحمد إبراهيم" class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-gold-400">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">تاريخ الفرح (يُحدث التقويم والقلب تلقائياً)</label>
+                <input type="date" id="inDate" value="2026-10-04" class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-gold-400">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">اسم القاعة</label>
+                <input type="text" id="inVenue" value="بدار المدفعية - القاعة الذهبية" class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-gold-400">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">عنوان القاعة</label>
+                <input type="text" id="inAddress" value="القاهرة - مصر الجديدة" class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-gold-400">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">الساعة</label>
+                    <input type="text" id="inTime" value="مساءً 8:00" class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-gold-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">رابط خرائط جوجل</label>
+                    <input type="url" id="inMap" value="https://maps.google.com" dir="ltr" class="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-gold-400">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">فيديو العروسين (اختيار من الهاتف أو وضع video.mp4 على GitHub)</label>
+                <input type="file" id="inVideoFile" accept="video/*" class="w-full text-xs text-gray-600 file:ml-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-cream-200 file:text-gold-600">
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">صورة بوابة مخصصة (اختياري - الافتراضي البوابة الذهبية المدمجة)</label>
+                <input type="file" id="inGateFile" accept="image/*" class="w-full text-xs text-gray-600 file:ml-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-cream-200 file:text-gold-600">
+            </div>
+
+            <!-- إشعار حالة النسخ -->
+            <div id="statusToast" class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold text-center hidden">تم نسخ الكود النهائي بنجاح! الصقه في index.html وضع بجانبه ملف الفيديو video.mp4</div>
+
+            <div class="pt-2 space-y-2">
+                <button type="button" id="applyBtn" class="w-full py-2.5 rounded-xl bg-gold-600 text-white font-bold text-sm shadow hover:brightness-105 active:scale-95 transition-all">
+                    تطبيق التعديلات
+                </button>
+                <button type="button" id="copyCodeBtn" class="w-full py-2.5 rounded-xl bg-emerald-700 text-white font-bold text-sm shadow hover:brightness-105 active:scale-95 transition-all flex items-center justify-center gap-2">
+                    <i class="fas fa-copy"></i>
+                    <span>نسخ الكود النهائي الجاهز للرفع</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const monthsEN = [
+                'JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE',
+                'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'
+            ];
+            const daysHeader = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+
+            const weddingVideo = document.getElementById('weddingVideo');
+            const muteToggleBtn = document.getElementById('muteToggleBtn');
+            const scene1Quran = document.getElementById('scene1Quran');
+            const unifiedWeddingCard = document.getElementById('unifiedWeddingCard');
+            const lowerDetailsContainer = document.getElementById('lowerDetailsContainer');
+
+            let videoUnlocked = false;
+            let sequenceTimer = null;
+
+            // =====================================================================
+            // 1. فك حظر الصوت للفيديو فور لمس البوابة دون تشغيله قبل أوانه
+            // =====================================================================
+            function primeVideoWithSound() {
+                if (videoUnlocked) return;
+                videoUnlocked = true;
+                weddingVideo.muted = false;
+                weddingVideo.currentTime = 0;
+
+                const playPromise = weddingVideo.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(function () {
+                        weddingVideo.pause();
+                        weddingVideo.currentTime = 0;
+                    }).catch(function () {
+                        weddingVideo.muted = true;
+                        weddingVideo.play().then(function () {
+                            weddingVideo.pause();
+                            weddingVideo.currentTime = 0;
+                        }).catch(function () {});
+                    });
+                }
+            }
+
+            muteToggleBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                weddingVideo.muted = !weddingVideo.muted;
+                muteToggleBtn.textContent = weddingVideo.muted ? '🔇' : '🔊';
+                if (weddingVideo.paused) {
+                    weddingVideo.play().catch(function () {});
+                }
+            });
+
+            // =====================================================================
+            // 2. توليد بتلات الورد والنجوم الذهبية المتساقطة
+            // =====================================================================
+            function spawnPetals() {
+                const container = document.getElementById('particlesContainer');
+                container.innerHTML = '';
+                const shapes = ['✦', '❀', '✧', '❁'];
+
+                for (let i = 0; i < 18; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'petal-particle text-gold-400/75';
+                    el.textContent = shapes[i % shapes.length];
+                    el.style.left = Math.random() * 100 + 'vw';
+                    el.style.fontSize = (10 + Math.random() * 10) + 'px';
+                    el.style.animationDuration = (7 + Math.random() * 7) + 's';
+                    el.style.animationDelay = (Math.random() * 4) + 's';
+                    container.appendChild(el);
+                }
+            }
+
+            // =====================================================================
+            // 3. التسلسل التلقائي للمشاهد
+            // =====================================================================
+            function startCinematicSequence() {
+                clearInterval(sequenceTimer);
+
+                const bar0 = document.getElementById('progBar0');
+                const bar1 = document.getElementById('progBar1');
+                const bar2 = document.getElementById('progBar2');
+
+                bar0.style.width = '0%';
+                bar1.style.width = '0%';
+                bar2.style.width = '0%';
+
+                scene1Quran.classList.remove('hidden', 'opacity-0', '-translate-y-4');
+                scene1Quran.classList.add('flex', 'opacity-100', 'translate-y-0');
+
+                unifiedWeddingCard.classList.add('hidden', 'opacity-0', 'translate-y-4');
+                unifiedWeddingCard.classList.remove('flex', 'opacity-100', 'translate-y-0');
+
+                lowerDetailsContainer.classList.remove('expanded');
+
+                weddingVideo.pause();
+                weddingVideo.currentTime = 0;
+
+                const sceneDuration = 5000;
+                let elapsed = 0;
+                const tick = 50;
+                let stage = 0;
+
+                sequenceTimer = setInterval(function () {
+                    elapsed += tick;
+
+                    if (elapsed <= sceneDuration) {
+                        bar0.style.width = Math.min(100, (elapsed / sceneDuration) * 100) + '%';
+                    } else if (elapsed <= sceneDuration * 2) {
+                        if (stage < 1) {
+                            stage = 1;
+                            bar0.style.width = '100%';
+
+                            scene1Quran.classList.add('opacity-0', '-translate-y-4');
+                            setTimeout(function () {
+                                scene1Quran.classList.add('hidden');
+                                scene1Quran.classList.remove('flex');
+
+                                unifiedWeddingCard.classList.remove('hidden');
+                                unifiedWeddingCard.classList.add('flex');
+
+                                weddingVideo.currentTime = 0;
+                                weddingVideo.muted = false;
+                                muteToggleBtn.textContent = '🔊';
+                                weddingVideo.play().catch(function () {
+                                    weddingVideo.muted = true;
+                                    muteToggleBtn.textContent = '🔇';
+                                    weddingVideo.play().catch(function () {});
+                                });
+
+                                requestAnimationFrame(function () {
+                                    unifiedWeddingCard.classList.remove('opacity-0', 'translate-y-4');
+                                    unifiedWeddingCard.classList.add('opacity-100', 'translate-y-0');
+                                });
+                            }, 350);
+                        }
+
+                        const s2Elapsed = elapsed - sceneDuration;
+                        bar1.style.width = Math.min(100, (s2Elapsed / sceneDuration) * 100) + '%';
+                    } else {
+                        bar0.style.width = '100%';
+                        bar1.style.width = '100%';
+                        bar2.style.width = '100%';
+                        lowerDetailsContainer.classList.add('expanded');
+                        clearInterval(sequenceTimer);
+                    }
+                }, tick);
+            }
+
+            // =====================================================================
+            // 4. فتح البوابة الملكية الذهبية عند الضغط في المنتصف أو على البوابة
+            // =====================================================================
+            const gateOverlay = document.getElementById('palaceGateOverlay');
+            const mainCard = document.getElementById('mainInvitationCard');
+            let gateOpened = false;
+
+            function triggerOpenGate() {
+                if (gateOpened) return;
+                gateOpened = true;
+
+                primeVideoWithSound();
+                spawnPetals();
+
+                gateOverlay.classList.add('gate-open');
+
+                setTimeout(function () {
+                    mainCard.classList.remove('opacity-0', 'scale-95');
+                    mainCard.classList.add('opacity-100', 'scale-100');
+                }, 480);
+
+                setTimeout(function () {
+                    gateOverlay.style.display = 'none';
+                    startCinematicSequence();
+                }, 1500);
+            }
+
+            gateOverlay.addEventListener('click', triggerOpenGate);
+            document.getElementById('centerSealTrigger').addEventListener('click', function (e) {
+                e.stopPropagation();
+                triggerOpenGate();
+            });
+
+            // =====================================================================
+            // 5. دالة رسم التقويم الشهري الذكي والقلب الذهبي حول يوم الفرح
+            // =====================================================================
+            function renderCalendar(dateStr) {
+                const parts = dateStr.split('-');
+                if (parts.length !== 3) return;
+
+                const year = parseInt(parts[0], 10);
+                const month = parseInt(parts[1], 10) - 1;
+                const day = parseInt(parts[2], 10);
+
+                document.getElementById('calMonthTitle').textContent = monthsEN[month] || 'OCTOBER';
+                const grid = document.getElementById('calendarGrid');
+                grid.innerHTML = '';
+
+                daysHeader.forEach(function (d) {
+                    const el = document.createElement('div');
+                    el.className = 'text-xs font-bold text-gold-600 pb-0.5';
+                    el.textContent = d;
+                    grid.appendChild(el);
+                });
+
+                const firstDay = new Date(year, month, 1).getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+                for (let i = 0; i < firstDay; i++) {
+                    const empty = document.createElement('div');
+                    empty.className = 'h-7';
+                    grid.appendChild(empty);
+                }
+
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'relative h-7 flex items-center justify-center text-sm sm:text-base ' +
+                        (d === day ? 'font-bold text-gold-600' : 'font-medium text-espresso-900');
+
+                    if (d === day) {
+                        cell.innerHTML =
+                            '<span class="relative z-10">' + d + '</span>' +
+                            '<svg class="cal-heart-svg" viewBox="0 0 40 40" fill="none">' +
+                            '<path d="M20 34C20 34 5 23.5 5 12.5C5 7.5 8.8 4 13.5 4C16.3 4 18.8 5.4 20 7.6C21.2 5.4 23.7 4 26.5 4C31.2 4 35 7.5 35 12.5C35 23.5 20 34 20 34Z" stroke="#b8924a" stroke-width="1.8" stroke-linecap="round"/>' +
+                            '</svg>';
+                    } else {
+                        cell.textContent = d;
+                    }
+                    grid.appendChild(cell);
+                }
+            }
+
+            renderCalendar('2026-10-04');
+
+            // =====================================================================
+            // 6. لوحة التحكم السرية المخفية (5 ضغطات على القلب أو ?admin=1)
+            // =====================================================================
+            const adminModal = document.getElementById('adminModal');
+            const adminModalCard = document.getElementById('adminModalCard');
+            let tapCount = 0;
+            let tapTimer = null;
+
+            function openAdmin() {
+                adminModal.classList.remove('hidden');
+                adminModal.classList.add('flex');
+            }
+
+            function closeAdmin() {
+                adminModal.classList.add('hidden');
+                adminModal.classList.remove('flex');
+            }
+
+            document.getElementById('secretHeart').addEventListener('click', function () {
+                tapCount++;
+                clearTimeout(tapTimer);
+                tapTimer = setTimeout(function () {
+                    tapCount = 0;
+                }, 1500);
+
+                if (tapCount >= 5) {
+                    tapCount = 0;
+                    openAdmin();
+                }
+            });
+
+            if (window.location.search.indexOf('admin=1') !== -1) {
+                openAdmin();
+            }
+
+            document.getElementById('closeAdmin').addEventListener('click', closeAdmin);
+            adminModal.addEventListener('click', function (e) {
+                if (!adminModalCard.contains(e.target)) {
+                    closeAdmin();
+                }
+            });
+
+            document.getElementById('inVideoFile').addEventListener('change', function (e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const url = URL.createObjectURL(file);
+                    weddingVideo.src = url;
+                    weddingVideo.muted = false;
+                    muteToggleBtn.textContent = '🔊';
+                    weddingVideo.play().catch(function () {});
+                }
+            });
+
+            document.getElementById('inGateFile').addEventListener('change', function (e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const url = URL.createObjectURL(file);
+                    const customImg = document.getElementById('customGateOverlayImg');
+                    customImg.src = url;
+                    customImg.classList.remove('hidden');
+                    document.getElementById('svgStaticFrame').classList.add('hidden');
+                    document.getElementById('svgLeftDoor').classList.add('hidden');
+                    document.getElementById('svgRightDoor').classList.add('hidden');
+                }
+            });
+
+            function applyChanges(closeAfter) {
+                const groom = document.getElementById('inGroom').value.trim() || 'علي';
+                const bride = document.getElementById('inBride').value.trim() || 'شيماء';
+                const groomFather = document.getElementById('inGroomFather').value.trim() || 'محمد محمود';
+                const brideFather = document.getElementById('inBrideFather').value.trim() || 'أحمد إبراهيم';
+                const dateVal = document.getElementById('inDate').value || '2026-10-04';
+                const venue = document.getElementById('inVenue').value.trim() || 'بدار المدفعية - القاعة الذهبية';
+                const address = document.getElementById('inAddress').value.trim() || 'القاهرة - مصر الجديدة';
+                const timeVal = document.getElementById('inTime').value.trim() || 'مساءً 8:00';
+                const mapUrl = document.getElementById('inMap').value.trim() || 'https://maps.google.com';
+
+                document.getElementById('groomDisplay').textContent = groom;
+                document.getElementById('brideDisplay').textContent = bride;
+                document.getElementById('gateMonogram').textContent = groom + ' & ' + bride;
+                document.getElementById('groomFatherDisplay').textContent = groomFather;
+                document.getElementById('brideFatherDisplay').textContent = brideFather;
+                document.title = 'دعوة حفل زفاف | ' + groom + ' & ' + bride;
+
+                renderCalendar(dateVal);
+
+                document.getElementById('venueDisplay').textContent = venue;
+                document.getElementById('addressDisplay').textContent = address;
+                document.getElementById('timeDisplay').textContent = timeVal;
+                document.getElementById('mapLink').href = mapUrl;
+
+                if (closeAfter) {
+                    closeAdmin();
+                }
+            }
+
+            document.getElementById('applyBtn').addEventListener('click', function () {
+                applyChanges(true);
+            });
+
+            document.getElementById('copyCodeBtn').addEventListener('click', function () {
+                applyChanges(false);
+
+                const cloneDoc = document.documentElement.cloneNode(true);
+
+                const gateInClone = cloneDoc.querySelector('#palaceGateOverlay');
+                if (gateInClone) {
+                    gateInClone.classList.remove('gate-open');
+                    gateInClone.style.display = 'flex';
+                }
+
+                const customImgClone = cloneDoc.querySelector('#customGateOverlayImg');
+                if (customImgClone && customImgClone.getAttribute('src').startsWith('blob:')) {
+                    customImgClone.setAttribute('src', '');
+                    customImgClone.classList.add('hidden');
+                    ['#svgStaticFrame', '#svgLeftDoor', '#svgRightDoor'].forEach(function (sel) {
+                        const s = cloneDoc.querySelector(sel);
+                        if (s) s.classList.remove('hidden');
+                    });
+                }
+
+                const cardInClone = cloneDoc.querySelector('#mainInvitationCard');
+                if (cardInClone) {
+                    cardInClone.classList.add('opacity-0', 'scale-95');
+                    cardInClone.classList.remove('opacity-100', 'scale-100');
+                }
+
+                const quranInClone = cloneDoc.querySelector('#scene1Quran');
+                if (quranInClone) {
+                    quranInClone.classList.remove('hidden', 'opacity-0', '-translate-y-4');
+                    quranInClone.classList.add('flex', 'opacity-100', 'translate-y-0');
+                }
+
+                const unifiedInClone = cloneDoc.querySelector('#unifiedWeddingCard');
+                if (unifiedInClone) {
+                    unifiedInClone.classList.add('hidden', 'opacity-0', 'translate-y-4');
+                    unifiedInClone.classList.remove('flex', 'opacity-100', 'translate-y-0');
+                }
+
+                const lowerInClone = cloneDoc.querySelector('#lowerDetailsContainer');
+                if (lowerInClone) {
+                    lowerInClone.classList.remove('expanded');
+                }
+
+                ['#progBar0', '#progBar1', '#progBar2'].forEach(function (sel) {
+                    const bar = cloneDoc.querySelector(sel);
+                    if (bar) bar.style.width = '0%';
+                });
+
+                const modalInClone = cloneDoc.querySelector('#adminModal');
+                if (modalInClone) {
+                    modalInClone.classList.add('hidden');
+                    modalInClone.classList.remove('flex');
+                }
+
+                const toastInClone = cloneDoc.querySelector('#statusToast');
+                if (toastInClone) {
+                    toastInClone.classList.add('hidden');
+                }
+
+                const particlesInClone = cloneDoc.querySelector('#particlesContainer');
+                if (particlesInClone) {
+                    particlesInClone.innerHTML = '';
+                }
+
+                const videoInClone = cloneDoc.querySelector('#weddingVideo');
+                if (videoInClone) {
+                    videoInClone.setAttribute('src', 'video.mp4');
+                }
+
+                const finalHTML = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = finalHTML;
+                document.body.appendChild(tempTextarea);
+                tempTextarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempTextarea);
+
+                const toast = document.getElementById('statusToast');
+                toast.textContent = 'تم نسخ الكود النهائي بنجاح! الصقه في index.html وضع بجانبه ملف الفيديو video.mp4';
+                toast.classList.remove('hidden');
+                setTimeout(function () {
+                    toast.classList.add('hidden');
+                }, 4500);
+            });
+        });
+    </script>
+
+</body></html>
